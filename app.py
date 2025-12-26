@@ -5,15 +5,15 @@ from agent import generate_python_code
 from executer import execute_generated_code
 
 # 1. PAGE CONFIG
-st.set_page_config(page_title="AI Data Analyst Agent", page_icon="💬", layout="wide")
+st.set_page_config(page_title="AI Data Analyst Agent", page_icon="📊", layout="wide")
 
 st.title("🤖 Autonomous Data Analyst Agent")
-st.markdown("This agent **writes code**, **executes it**, and if it fails, **fixes itself** automatically.")
+st.markdown("Upload a CSV file and ask questions about your data. The agent will generate and execute Python code to provide answers.")
 
 # 2. SIDEBAR
 with st.sidebar:
-    st.header("📂 Data Source")
-    uploaded_file = st.file_uploader("Upload your CSV", type="csv")
+    st.header("Upload Data")
+    uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
     
     if uploaded_file is not None:
         try:
