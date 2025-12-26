@@ -5,7 +5,7 @@ from agent import generate_python_code
 from executer import execute_generated_code
 
 # 1. PAGE CONFIG
-st.set_page_config(page_title="ChatData AI", page_icon="💬", layout="wide")
+st.set_page_config(page_title="AI Analyst", page_icon="💬", layout="wide")
 
 st.title("🤖 Autonomous Data Analyst Agent")
 st.markdown("This agent **writes code**, **executes it**, and if it fails, **fixes itself** automatically.")
