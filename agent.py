@@ -23,11 +23,16 @@ client = Groq(api_key=api_key)
 
 def get_dataframe_info(df):
     """
-    Extracts column names and types.
+    Enhanced schema: Includes column names, types, AND unique values for categories.
     """
     info = []
     for col in df.columns:
-        info.append(f"{col} ({df[col].dtype})")
+        # Get unique values if the column is categorical (object)
+        if df[col].dtype == 'object' and df[col].nunique() < 10:
+            unique_vals = df[col].unique().tolist()
+            info.append(f"{col} ({df[col].dtype}) - Unique Values: {unique_vals}")
+        else:
+            info.append(f"{col} ({df[col].dtype}) - Sample: {df[col].iloc[0]}")
     return "\n".join(info)
 
 def generate_python_code(df, user_query, previous_code=None, error_message=None):

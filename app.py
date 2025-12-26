@@ -5,7 +5,7 @@ from agent import generate_python_code
 from executer import execute_generated_code
 
 # 1. PAGE CONFIG
-st.set_page_config(page_title="AI Analyst", page_icon="💬", layout="wide")
+st.set_page_config(page_title="AI Data Analyst Agent", page_icon="💬", layout="wide")
 
 st.title("🤖 Autonomous Data Analyst Agent")
 st.markdown("This agent **writes code**, **executes it**, and if it fails, **fixes itself** automatically.")
@@ -19,6 +19,7 @@ with st.sidebar:
         try:
             df = pd.read_csv(uploaded_file)
             df.columns = df.columns.str.strip() # Clean column names
+            df = df.apply(lambda x: x.str.strip() if x.dtype == "object" else x) # Clean string data
             st.success("Data Loaded!")
             st.write("Columns detected:")
             st.write(list(df.columns)) # Show user actual column names
